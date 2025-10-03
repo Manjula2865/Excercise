@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TextiQueen - Your Style, Your T-shirt</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --primary-blue: #2874f0;
+            --secondary-blue: #2a55e5;
+            --off-white: #f1f3f6;
+            --text-color: #212121;
+            --grey-text: #878787;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--off-white);
+        }
+
+        /* Scroll animation base */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+        .scroll-animate.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scroll-delay-1 { transition-delay: 0.2s; }
+        .scroll-delay-2 { transition-delay: 0.4s; }
+        .scroll-delay-3 { transition-delay: 0.6s; }
+        .scroll-delay-4 { transition-delay: 0.8s; }
+
+        /* Sticky Navbar */
+        .top-navbar-container {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* Navigation bar */
+        .nav-bar {
+            background: #fff;
+            padding: 10px 20px;
+            display: flex;
+            gap: 25px;
+            border-bottom: 1px solid #ddd;
+            font-weight: 500;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+
+        .nav-bar a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        /* Hero banner */
+        .hero-banner {
+            width: 100%;
+            background: linear-gradient(to right, #aa00ff, #ff00aa);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px;
+            color: white;
+            flex-wrap: wrap;
+            border-radius: 10px;
+        }
+
+        .hero-text {
+            max-width: 500px;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .hero-text button {
+            padding: 10px 20px;
+            background: white;
+            color: #aa00ff;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 500px;
+        }
+        .hero-image img {
+            height: auto;
+            max-height: 400px;
+            width: 100%;
+            max-width: 500px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* Features */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 20px 0;
+            justify-content: center;
+
+
+        }
+
+        /* Section containers and headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            color: var(--text-color);
+        }
+        .section-container {
+            padding: 40px 20px;
+            background-color: #fff;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Top Categories & Featured Brands */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        
+        .category-item, .brand-item {
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+        .category-item:hover, .brand-item:hover {
+            transform: scale(1.05);
+        }
+        .category-item img {
+            width:80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            border: 2px solid #ff00aa;
+        }
+
+        .brand-item img {
+            max-width: 200px;
+            height: 200px;
+            object-fit: contain;
+            transition: filter 0.3s ease;
+        }
+        .brand-item:hover img {
+            filter: grayscale(0%);
+        }
+
+        /* Daily Deal */
+        .daily-deal {
+            background-color: #212121;
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .daily-deal h2 {
+            margin-bottom: 10px;
+            font-size: 32px;
+            color: #ffcc00;
+        }
+        .countdown {
+            font-size: 40px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        .countdown span {
+            display: inline-block;
+            margin: 0 15px;
+            background: #444;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+        .countdown small {
+            display: block;
+            font-size: 14px;
+            font-weight: normal;
+        }
+        .daily-deal button {
+            background: #ffcc00;
+            color: #212121;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Product Cards */
+        .products {
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .image-wrapper {
+            position: relative;
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .fav-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .fav-icon:hover {
+            transform: scale(1.2);
+            color: red;
+        }
+
+        .fav-icon i {
+            font-size: 18px;
+            color: #555;
+        }
+
+        .card h3 {
+            margin-top: 10px;
+            font-size: 20px;
+        }
+
+        .card p {
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #e91e63;
+            font-size: 18px;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background: #eee;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .newsletter input[type="email"] {
+            padding: 0.5rem;
+            width: 250px;
+            margin-right: 1rem;
+        }
+
+        .newsletter button {
+            padding: 0.5rem 1rem;
+            background: #333;
+            color: white;
+            border: none;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--text-color);
+            color: var(--off-white);
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .footer h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--off-white);
+        }
+        .section-container {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Section title */
+.section-header {
+  font-size: 24px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* Brand card grid */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  justify-items: center;
+}
+
+/* Each brand card */
+.brand-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 160px;
+  height: 160px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+  overflow: hidden;
+}
+
+/* Hover zoom effect */
+.brand-item:hover {
+  transform: translateY(-6px) scale(1.05);
+}
+
+/* Brand image inside card */
+.brand-item img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+
+        .footer a {
+            display: block;
+            color: #d1d1d1;
+            text-decoration: none;
+            margin-bottom: 8px;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer a:hover {
+            color: var(--primary-blue);
+        }
+
+        .footer-bottom {
+            background-color: var(--text-color);
+            color: var(--off-white);
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid #444;
+        }
+        
+        /* Back to Top Button */
+        #backToTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background-color: #aa00ff;
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: opacity 0.3s ease;
+        }
+
+        #backToTopBtn:hover {
+            background-color: #8800cc;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 700px;
+            border-radius: 10px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            animation: fadeIn 0.5s;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .modal-details {
+            text-align: center;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .modal-buttons button,
+        .modal-buttons a {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+        }
+
+        .modal-buttons .add-to-cart-btn {
+            background-color: var(--primary-blue);
+        }
+
+        .modal-buttons .place-order-btn {
+            background-color: #e91e63;
+        }
+
+        .close {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile-specific hero image */
+        .shop, .shop1 {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: scale(0.95);
+            animation: fadeZoom 0.8s ease forwards;
+        }
+
+        @keyframes fadeZoom {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Default is desktop view */
+        .shop { display: none; }
+        .shop1 { display: block; }
+
+        /* Responsive Design Media Queries */
+        @media screen and (max-width: 1200px) {
+            .shop1 { margin-top: 30px; }
+        }
+        
+        @media screen and (max-width: 600px) {
+            .hero-banner { flex-direction: column-reverse; text-align: center; }
+            .hero-text { max-width: 100%; }
+            .hero-image { margin-bottom: 20px; }
+            .nav-bar a { flex: 1 1 auto; text-align: center; }
+            .countdown { font-size: 24px; }
+            .countdown span { padding: 5px 10px; margin: 0 5px; }
+            .newsletter input { width: 100%; margin-right: 0; margin-bottom: 10px; }
+        }
+
+        @media screen and (max-width: 480px) {
+            .countdown { font-size: 20px; }
+            #backToTopBtn { right: 15px; }
+            .top-bar { flex-direction: column; align-items: center; }
+            .top-links { margin-top: 10px; }
+            .shop { display: block; margin-top: 30px; }
+            .shop1 { display: none; }
+            .now { margin-left: 0 !important; }
+        }
+         .strip{
+      background:#1a0f0a;
+      color:#c9b388
+    }
+    .strip-inner{
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+      align-items:center;justify-content:space-between;
+      padding:16px 0
+    }
+    .pill
+    {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      border:1px solid #6c5236;
+      border-radius:999px;
+      padding:8px 12px
+    }
+    .heroine {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px;
+      background: linear-gradient(to bottom, #4b2e1e, #2e1b11);
+    }
+    .heroine-left {
+      max-width: 50%;
+            display: flex;
+
+    }
+    .heroine-left img {
+      border-radius: 8px;
+      max-height: 600px;
+      max-width: 400px;
+
+    }
+    .heroine-text {
+      position:relative;
+      top: 100px;
+      left: 28%;
+    }
+ 
+    .heroine-text h1 {
+      font-size: 70px;
+      color:#F4A460;
+      margin: 0;
+    }
+    .heroine-text p {
+      font-size: 20px;
+      color:white;
+    }
+    .btn {
+      margin-top: 20px;
+      background: #4b2e1e;
+      color: #f6e5b1;
+      border: 1px solid #f1c40f;
+      padding: 14px 30px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 18px;
+      cursor: pointer;
+
+    }
+    .btn:hover{
+        background-color: orange;
+    }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      max-width: 40%;
+    }
+    .category {
+      background: rgba(255,255,255,0.05);
+      border: 2px solid #f1c40f;
+      border-radius: 12px;
+      text-align: center;
+      padding: 20px;
+    }
+    .category img {
+      width: 100px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+    }
+    .category img:hover {
+  transform: scale(1.15) rotate(5deg);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.7); /* Gold shine */
+}
+ 
+    .category h3 {
+      margin-top: 10px;
+      font-size: 20px;
+      color: #f6e5b1;
+    } 
+ @media screen and (max-width: 600px) {
+  /* Styles for images on screens 600px wide or less */
+  .heroine-left img {
+    width: 100%; /* Make images fill the available width */
+    height: auto; /* Maintain aspect ratio */
+    display: block; /* Remove extra space below images */
+  }
+  .category{
+    width: 90%;
+    height: auto;
+    display: block;
+  }
+
+}
+    @media(max-width: 900px){
+      .heroine {
+        flex-direction: column;
+        align-items: center;
+      }
+      .heroine-left, .categories {
+        max-width: 100%;
+      }
+     .category{
+        margin-top: 20px;
+     }
+      .heroine-text h1 {
+        font-size: 50px;
+      }
+      .categories{
+        flex-direction: column;
+      }
+      .heroine-text{
+        flex-direction: column;
+        display: none;
+      }
+    }
+@media screen and (min-width: 768px) and (max-width: 1328px) {
+        .heroine-text{
+      display: none;
+        }    
+    }
+   .categor {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      margin-top: 20px;
+      text-decoration: none;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    /* SALE ribbon */
+    .ribbon {
+      position: absolute;
+      top: 12px;
+      left: -35px;
+      transform: rotate(-35deg);
+      background: linear-gradient(45deg, #ff004c, #ff7a00);
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 5px 40px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-footer {
+      padding: 12px;
+      background:  #aa00ff, #ff00aa;
+      color: black;
+      font-weight: bold;
+      font-size: 15px;
+      
+    }
+
+    .card-footer small {
+      display: block;
+      font-weight: normal;
+      font-size: 13px;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+    </style>
+</head>
+
+
+<body>
+    <div class="top-navbar-container">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark scroll-animate">
+            <div class="container">
+                <h1 class="navbar-brand">Welcome🙏</h1>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbar">
+                    <div class="navbar-nav">
+                    
+                        <a href="Textiqueen.html" class="nav-item nav-link">Home</a>
+                        <a href="collection.html" class="nav-item nav-link">Collection</a>
+                        <a href="customer.html" class="nav-item nav-link">Customer Details</a>
+                        <a href="tshirt2.html" class="nav-item nav-link">Order Details</a>
+                        <a href="contactus.html" class="nav-item nav-link">Contact Us</a>
+                    </div>
+                    <div class="navbar-nav ms-auto">
+                        <a href="Tshirt.html" class="nav-item nav-link">Login</a>
+                        <a href="logout.html" class="nav-item nav-link">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="nav-bar scroll-animate">
+            <a href="boys.html">Men</a>
+            <a href="girl.html">Women</a>
+            <a href="boy.html">Boys</a>
+            <a href="girls.html">Girls</a>
+        </div>
+    </div>
+    
+    <div class="hero-banner scroll-animate">
+        <div class="hero-text">
+            <h1>Smart Shopping<br> Trusted by Millions</h1>
+            <p>Explore our stylish, comfortable & trending t-shirts</p>
+            <div class="feature-itemm">
+                <p>"TextiQueen 👑 – Where Threads Meet Dreams 💭 & Style Meets You 💫"</p>
+            </div>
+            <a href="design.html"><button class="now">Design Lap <i class="fa-solid fa-arrow-right"></i></button></a>
+        </div>
+        <div class="hero-image">
+            <img src="shirt14.jpg" alt="Tshirt Banner" class="shop1">
+            <img src="shopping4.png" class="shop">
+        </div>
+    </div>
+
+    <section class="scroll-animate section-container">
+        <h3 class="section-header">Why Choose TextiQueen?</h3>
+        <div class="features">
+            <div class="card scroll-animate scroll-delay-1"><p>✔ Premium Fabric</p></div>
+            <div class="card scroll-animate scroll-delay-2"><p>🚚 Free Delivery</p></div>
+            <div class="card scroll-animate scroll-delay-3"><p>💯 100% Satisfaction</p></div>
+            <div class="card scroll-animate scroll-delay-4"><p>🎨 Custom Prints</p></div>
+        </div>
+    </section>
+
+       <section class="scroll-animate section-container">
+
+  <h2 style="color:#ff00aa;">Top Categories</h2>
+  <div class="categor">
+    <div class="card">
+      <span class="ribbon">FROM ₹99</span>
+      <img src="hoodie4.jpg" alt="Kurtis & Suits">
+     <a href="customer.html"style="text-decoration: none;"> <div class="card-footer">T-Shirt <small>Trendy Styles</small></div></a>
+    </div>
+
+    <div class="card">
+      <span class="ribbon">FROM ₹99</span>
+      <img src="hoodie6.jpg" alt="Men Fashion">
+       <a href="customer.html"style="text-decoration: none;"><div class="card-footer">Men Fashion <small>Casual & Formal</small></div></a>
+    </div>
+ <div class="card">
+      <span class="ribbon">UPTO 80% OFF</span>
+      <img src="hoodie7.jpg" alt="Home & Kitchen">
+      <a href="customer.html"style="text-decoration: none;"><div class="card-footer">Normal Wear <small>Daily Essentials</small></div></a>
+    </div>
+   
+
+    <div class="card">
+      <span class="ribbon">UPTO 80% OFF</span>
+      <img src="hoodie5.jpg" alt="Footwear">
+      <a href="customer.html"style="text-decoration: none;"> <div class="card-footer">Luxury <small>Trendy & Sporty</small></div></a>
+    </div>
+
+   <div class="card">
+      <span class="ribbon">UPTO 80% OFF</span>
+      <img src="hoodie3.jpg" alt="Kids & Toys Store">
+       <a href="customer.html" style="text-decoration: none;"><div class="card-footer">Hoodies <small>Fun Collection</small></div></a>
+    </div>
+
+   
+  </div>
+      </section>
+
+
+    <section class="scroll-animate daily-deal">
+        <h2>⚡ Flash Sale! ⚡</h2>
+        <p style="font-size: 20px;">Up to 50% Off on select T-shirts!</p>
+        <div class="countdown" id="countdown-timer"></div>
+        <a href="collection.html"><button>Shop The Deal</button></a>
+    </section>
+
+    <section class="products scroll-animate">
+        <h2 class="section-header" style="grid-column: 1 / -1;">Featured Products</h2>
+        <div class="card scroll-animate scroll-delay-1" 
+             data-title="Classic Black Tee" 
+             data-price="₹499" 
+             data-description="Premium cotton t-shirt for everyday wear.">
+            <div class="image-wrapper">
+                <img src="shirt17.jpg" alt="Tshirt 1" class="product-image">
+                <span class="fav-icon"><i class="fa-regular fa-heart"></i></span>
+            </div>
+            <h3>Classic Black Tee</h3>
+            <p>Premium cotton t-shirt for everyday wear.</p>
+            <p class="price">₹499</p>
+        </div>
+
+        <div class="card scroll-animate scroll-delay-2"
+             data-title="Streetwear White" 
+             data-price="₹599" 
+             data-description="Minimal design with bold attitude.">
+            <div class="image-wrapper">
+                <img src="wshirt.jpg" alt="Tshirt 2" class="product-image">
+                <span class="fav-icon"><i class="fa-regular fa-heart"></i></span>
+            </div>
+            <h3>Streetwear White</h3>
+            <p>Minimal design with bold attitude.</p>
+            <p class="price">₹599</p>
+        </div>
+
+        <div class="card scroll-animate scroll-delay-3"
+             data-title="Graphic Edition" 
+             data-price="₹699" 
+             data-description="Trendy prints for fashion-forward people.">
+            <div class="image-wrapper">
+                <img src="girl4.jpg" alt="Tshirt 3" class="product-image">
+                <span class="fav-icon"><i class="fa-regular fa-heart"></i></span>
+            </div>
+            <h3>Graphic Edition</h3>
+            <p>Trendy prints for fashion-forward people.</p>
+            <p class="price">₹699</p>
+        </div>
+
+        <div class="card scroll-animate scroll-delay-4"
+             data-title="Color Pop Kids Tee" 
+             data-price="₹399" 
+             data-description="Fun, colorful design for young fashionistas.">
+            <div class="image-wrapper">
+                <img src="shirt11.jpg" alt="Tshirt 4" class="product-image">
+                <span class="fav-icon"><i class="fa-regular fa-heart"></i></span>
+            </div>
+            <h3>Color Pop Kids Tee</h3>
+            <p>Fun, colorful design for young fashionistas.</p>
+            <p class="price">₹399</p>
+        </div>
+        
+        <div class="card scroll-animate scroll-delay-4"
+             data-title="Soft Tee" 
+             data-price="₹359" 
+             data-description="A soft, comfortable tee for all-day wear.">
+            <div class="image-wrapper">
+                <img src="white.jpg" alt="Tshirt 5" class="product-image">
+                <span class="fav-icon"><i class="fa-regular fa-heart"></i></span>
+            </div>
+            <h3>Soft Tee</h3>
+            <p>A soft, comfortable tee for all-day wear.</p>
+            <p class="price">₹359</p>
+        </div>
+    </section>
+
+   
+
+ <div class="heroine">
+    <div class="heroine-left">
+      <img src="https://i.pinimg.com/736x/6d/5f/2c/6d5f2ce984e16b4fc35b867933afb90a.jpg" alt="Gold Couple">
+      <div class="heroine-text">
+        <div>
+        <h1 style="color: #A0522D;">TextiQueen</h1><br>
+        <p>    Products you Love. Quality we Trust.</p>
+        <button class="btn"><a href="collection.html" style="text-decoration: none;color: white;">Shop Now</a></button>
+        </div>
+      </div>
+    </div>
+    <div class="categories">
+      <div class="category">
+        <img src="shirt10.jpg" alt=""style="border-radius: 30px;">
+        <h3>MensWear</h3>
+      </div>
+      <div class="category">
+        <img src="shirt14.jpg" alt="" style="border-radius: 30px;">
+        <h3>Womenswear</h3>
+      </div>
+      <div class="category">
+        <img src="shirt20.jpg" alt=""style="border-radius: 30px;">
+        <h3>BoysWear</h3>
+      </div>
+      <div class="category">
+        <img src="girl2.webp" alt=""style="border-radius: 30px;">
+        <h3>GirlsWear</h3>
+      </div>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="container strip-inner">
+      <div class="pill"><i class="ri-shield-star-line"></i> Quality Checked</div>
+      <div class="pill"><i class="ri-truck-line"></i> Fast Delivery</div>
+      <div class="pill"><i class="ri-customer-service-2-line"></i> 24x7 Support</div>
+      <div class="pill"><i class="ri-arrow-go-back-line"></i> Easy Returns</div>
+    </div>
+  </div>
+
+    <section class="newsletter scroll-animate">
+        <h3>Join Our Newsletter</h3>
+        <p>Get 10% off your first order!</p>
+        <input type="email" placeholder="Enter your email">
+        <button style="margin-top: 10px;">Subscribe</button>
+    </section>
+
+    <footer class="footer scroll-animate">
+        <div>
+            <h3>ABOUT</h3>
+            <a href="#">Contact Us</a>
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">TextiQueen Stories</a>
+            <a href="#">Press</a>
+        </div>
+        <div>
+            <h3>HELP</h3>
+            <a href="#">Payments</a>
+            <a href="#">Shipping</a>
+            <a href="#">Cancellation & Returns</a>
+            <a href="#">FAQ</a>
+        </div>
+        <div>
+            <h3>POLICY</h3>
+            <a href="#">Return Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Security</a>
+            <a href="#">Privacy</a>
+            <a href="#">Sitemap</a>
+        </div>
+        <div>
+            <h3>SOCIAL</h3>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">YouTube</a>
+        </div>
+    </footer>
+
+    <div class="footer-bottom">
+        <p>&copy; 2025 TextiQueen-style. All Rights Reserved.</p>
+    </div>
+
+    <button onclick="topFunction()" id="backToTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img src="" alt="Product Image" id="modal-image">
+            <div class="modal-details">
+                <h3 id="modal-title">Product Title</h3>
+                <p id="modal-description">Product Description</p>
+                <p style="font-weight: bold; font-size: 24px; color: var(--primary-blue);" id="modal-price">₹0</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="add-to-cart-btn">Add to Cart</button>
+                <a href="tshirt2.html" class="place-order-btn">Place Order</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const scrollElements = document.querySelectorAll(".scroll-animate");
+        const productImages = document.querySelectorAll(".product-image");
+        const modal = document.getElementById("productModal");
+        const closeBtn = document.querySelector(".close");
+        const modalImage = document.getElementById("modal-image");
+        const modalTitle = document.getElementById("modal-title");
+        const modalDesc = document.getElementById("modal-description");
+        const modalPrice = document.getElementById("modal-price");
+
+        // Function to open the modal
+        const openModal = (imageSrc, title, desc, price) => {
+            modalImage.src = imageSrc;
+            modalTitle.textContent = title;
+            modalDesc.textContent = desc;
+            modalPrice.textContent = price;
+            modal.style.display = "block";
+        };
+
+        // Function to close the modal
+        const closeModal = () => {
+            modal.style.display = "none";
+        };
+
+        // Event listeners for product images
+        productImages.forEach(img => {
+            img.addEventListener("click", () => {
+                const card = img.closest(".card");
+                const title = card.dataset.title;
+                const price = card.dataset.price;
+                const description = card.dataset.description;
+                const imageSrc = img.src;
+                openModal(imageSrc, title, description, price);
+            });
+        });
+
+        // Event listener for closing the modal
+        closeBtn.addEventListener("click", closeModal);
+
+        // Close modal when clicking outside of it
+        window.addEventListener("click", (event) => {
+            if (event.target == modal) {
+                closeModal();
+            }
+        });
+
+        // Scroll animation logic
+        const elementInView = (el, dividend = 1.2) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return (elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend);
+        };
+
+        const displayScrollElement = (element) => {
+            element.classList.add("show");
+        };
+
+        const hideScrollElement = (element) => {
+            element.classList.remove("show");
+        };
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el, 1.2)) {
+                    displayScrollElement(el);
+                } else {
+                    hideScrollElement(el);
+                }
+            });
+        };
+
+        window.addEventListener("scroll", () => {
+            handleScrollAnimation();
+            scrollFunction(); // Call the back to top button function
+        });
+
+        // Initial check on page load
+        handleScrollAnimation();
+        
+        // Daily Deal Countdown Timer
+        const countdownTimer = document.getElementById("countdown-timer");
+        const endDate = new Date().getTime() + (24 * 60 * 60 * 1000); // 24 hours from now
+
+        const updateCountdown = () => {
+            const now = new Date().getTime();
+            const distance = endDate - now;
+
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownTimer.innerHTML = `
+                <span>${hours} <small>Hours</small></span>
+                <span>${minutes} <small>Mins</small></span>
+                <span>${seconds} <small>Secs</small></span>
+            `;
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                countdownTimer.innerHTML = "EXPIRED";
+            }
+        };
+
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Back to Top Button functionality
+        let mybutton = document.getElementById("backToTopBtn");
+        function scrollFunction() {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+    </script>
+
+</body>
+</html>
